@@ -1,0 +1,38 @@
+function updateBalance(amount) {
+            balance += amount;
+            document.getElementById('balance').innerText = balance;
+            document.getElementById('user-rank').innerText = balance;
+            localStorage.setItem('bina_balance', balance);
+        }
+
+        // 3. مهمة الدخول اليومي
+        function claimDaily() {
+            const lastClaim = localStorage.getItem('last_claim');
+            const now = new Date().getTime();
+
+            if (lastClaim && now - lastClaim < 24 * 60 * 60 * 1000) {
+                alert("لقد استلمت مكافأتك اليوم، عد غداً!");
+            } else {
+                updateBalance(50);
+                localStorage.setItem('last_claim', now);
+                document.getElementById('daily-btn').classList.add('opacity-50', 'cursor-not-allowed');
+                document.getElementById('daily-btn').innerText = "تمت";
+                tg.HapticFeedback.notificationOccurred('success');
+            }
+        }
+
+        // 4. الإعلانات (Adsgram)
+        const AdController = window.Adsgram.init({ blockId: "4266" });
+
+        async function showAd() {
+            try {
+                const result = await AdController.show();
+                if (result.done) {
+                    updateBalance(10);
+                    tg.HapticFeedback.notificationOccurred('success');
+                }
+            } catch (e) { alert("الإعلان غير متاح حالياً"); }
+        }
+    </script>
+</body>
+</html>
