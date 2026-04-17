@@ -1,17 +1,7 @@
-function updateBalance(amount) {
-            balance += amount;
-            document.getElementById('balance').innerText = balance;
-            document.getElementById('user-rank').innerText = balance;
-            localStorage.setItem('bina_balance', balance);
-        }
-
-        // 3. مهمة الدخول اليومي
-        function claimDaily() {
-            const lastClaim = localStorage.getItem('last_claim');
+const lastClaim = localStorage.getItem('last_claim');
             const now = new Date().getTime();
-
             if (lastClaim && now - lastClaim < 24 * 60 * 60 * 1000) {
-                alert("لقد استلمت مكافأتك اليوم، عد غداً!");
+                alert("عد غداً للمكافأة القادمة!");
             } else {
                 updateBalance(50);
                 localStorage.setItem('last_claim', now);
@@ -21,9 +11,7 @@ function updateBalance(amount) {
             }
         }
 
-        // 4. الإعلانات (Adsgram)
         const AdController = window.Adsgram.init({ blockId: "4266" });
-
         async function showAd() {
             try {
                 const result = await AdController.show();
@@ -31,7 +19,7 @@ function updateBalance(amount) {
                     updateBalance(10);
                     tg.HapticFeedback.notificationOccurred('success');
                 }
-            } catch (e) { alert("الإعلان غير متاح حالياً"); }
+            } catch (e) { alert("الإعلان غير متاح"); }
         }
     </script>
 </body>
